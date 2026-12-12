@@ -1,0 +1,103 @@
+{
+  "format": "hidden-gifts-set",
+  "version": 1,
+  "note": "Hidden Gift Sheets set file. Open it in the Hidden Gift Sheets web app to preview, change or print.",
+  "sheets": [
+    {
+      "occasion": "christmas",
+      "paper": "snowflakes",
+      "gift": {
+        "mode": "text",
+        "text": "ZOO",
+        "shape": "santa",
+        "number": "40"
+      },
+      "to": "the Sample family",
+      "from": "Grandpa Mike",
+      "message": "To the Sample family: a year of zoo visits. From Grandpa Mike",
+      "messageAuto": false,
+      "size": {
+        "preset": "letter"
+      },
+      "mystery": {
+        "on": false,
+        "where": "back"
+      },
+      "bw": false,
+      "guideDots": true,
+      "seed": 101
+    },
+    {
+      "occasion": "christmas",
+      "paper": "holly",
+      "gift": {
+        "mode": "text",
+        "text": "POOL",
+        "shape": "santa",
+        "number": "40"
+      },
+      "to": "the Sample family",
+      "from": "Grandpa Mike",
+      "message": "To the Sample family: a summer pool pass. From Grandpa Mike",
+      "messageAuto": false,
+      "size": {
+        "preset": "letter"
+      },
+      "mystery": {
+        "on": false,
+        "where": "back"
+      },
+      "bw": false,
+      "guideDots": true,
+      "seed": 202
+    },
+    {
+      "occasion": "christmas",
+      "paper": "ornaments",
+      "gift": {
+        "mode": "text",
+        "text": "SPLASH",
+        "shape": "santa",
+        "number": "40"
+      },
+      "to": "the Sample family",
+      "from": "Grandpa Mike",
+      "message": "To the Sample family: a water park season pass. From Grandpa Mike",
+      "messageAuto": false,
+      "size": {
+        "preset": "letter"
+      },
+      "mystery": {
+        "on": false,
+        "where": "back"
+      },
+      "bw": false,
+      "guideDots": true,
+      "seed": 303
+    },
+    {
+      "occasion": "christmas",
+      "paper": "candycane",
+      "gift": {
+        "mode": "text",
+        "text": "$",
+        "shape": "santa",
+        "number": "40"
+      },
+      "to": "the Sample family",
+      "from": "Grandpa Mike",
+      "message": "To the Sample family: a little money for something fun. From Grandpa Mike",
+      "messageAuto": false,
+      "size": {
+        "preset": "letter"
+      },
+      "mystery": {
+        "on": false,
+        "where": "back"
+      },
+      "bw": false,
+      "guideDots": true,
+      "seed": 404
+    }
+  ]
+}

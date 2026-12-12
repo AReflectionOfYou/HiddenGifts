@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shapes</title>
+<style>body{margin:0;font:12px sans-serif;display:flex;flex-wrap:wrap;gap:6px;padding:6px}figure{margin:0}canvas{display:block}</style></head>
+<body>
+<script type="module">
+// Developer check: every shape's depth map, shaded as a relief.
+import { SHAPES, shapeDepth, shadeDepth, makeCanvas } from '../src/depth.js';
+const S = +(new URLSearchParams(location.search).get('size') || 200);
+for (const s of SHAPES) {
+  const d = shapeDepth(s.id, S, S, 100, '40');
+  const c = makeCanvas(S, S);
+  c.getContext('2d').putImageData(shadeDepth(d, S, S), 0, 0);
+  const f = document.createElement('figure');
+  f.append(c, s.name);
+  document.body.append(f);
+}
+document.title = 'done';
+</script></body></html>

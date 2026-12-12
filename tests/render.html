@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Render check</title></head>
+<body style="margin:0;background:#ddd">
+<div id="out"></div>
+<script type="module">
+// Developer check: renders one sheet's front and back from URL settings,
+// e.g. render.html?text=ZOO&paper=snowflakes&mode=both&shape=santa&dpi=72
+import { renderFront, renderBack } from '../src/sheet.js';
+const q = new URLSearchParams(location.search);
+const sheet = {
+  occasion: 'christmas', paper: q.get('paper') || 'candycane',
+  gift: { mode: q.get('mode') || 'text', text: q.get('text') || 'ZOO', shape: q.get('shape') || 'santa', number: '40' },
+  to: 'the Smith family', from: 'Grandpa Mike', messageAuto: true,
+  size: { preset: q.get('size') || 'letter' }, mystery: { on: false, where: 'back' }, bw: q.has('bw'), guideDots: q.has('dots'), seed: 12345,
+};
+const dpi = +(q.get('dpi') || 72);
+const t0 = performance.now();
+const f = await renderFront(sheet, dpi);
+const b = await renderBack(sheet, dpi);
+if (q.has("crop")) {
+  const [x, y, w, h] = q.get("crop").split(",").map(Number);
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  c.getContext("2d").drawImage(f, -x, -y); c.style.width = "1200px"; c.style.imageRendering = "pixelated";
+  document.getElementById("out").append(c);
+} else if (q.has("front")) { f.style.width = "100%"; document.getElementById("out").append(f); } else document.getElementById("out").append(f, b);
+document.title = 'done ' + Math.round(performance.now() - t0);
+</script></body></html>

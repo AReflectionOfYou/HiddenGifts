@@ -1,0 +1,2 @@
+# Approved images for this repo, one path or glob per line.
+# None: every texture, shape and icon is drawn in code.
