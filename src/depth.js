@@ -199,30 +199,37 @@ function fitFont(lines, w, h) {
  * Plain-words checks for the Gift panel. boxIn = {w, h} in inches: the part of
  * the field the text gets.
  */
+export const MAX_LINES = 4;
+
 export function checkText(text, boxIn) {
   const lines = textLines(text);
   const warnings = [];
   if (!lines.length) return { warnings, lines };
-  const letters = lines.join('').replace(/\s/g, '').length;
   const longest = Math.max(...lines.map((l) => l.length));
-  if (lines.length > 2) warnings.push('Use at most two lines. More than that won\'t come through in 3D.');
-  if (letters > 12 || longest > 7) {
+  // The real limit is size: every letter must print at least about 1 inch
+  // wide with strokes about 1/4 inch thick. A big sheet fits more lines
+  // than a small one, so the line count only has a hard cap of four.
+  if (lines.length > MAX_LINES) warnings.push(`Use at most ${MAX_LINES} lines. More than that won't come through in 3D.`);
+  else if (longest > 7) {
     warnings.push(
-      lines.length === 1 && longest > 7
-        ? 'That\'s long for a hidden word. Try a shorter word (5 to 7 letters works best), or put it on two lines by pressing Enter.'
-        : 'That\'s a lot of letters. Try a shorter word: about 5 to 7 letters a line and a dozen in all.'
+      lines.length === 1
+        ? 'That\'s long for a hidden word. Try a shorter word (5 to 7 letters works best), or split it over two lines by pressing Enter.'
+        : 'One of the lines is long. Keep each line to about 5 to 7 letters, or split it by pressing Enter.'
     );
   }
-  if (boxIn) {
+  if (boxIn && !warnings.length) {
     const dpi = 100;
-    const px = fitFont(lines, boxIn.w * dpi * 0.92, boxIn.h * dpi * 0.85);
+    const px = fitFont(lines, boxIn.w * dpi * 0.94, boxIn.h * dpi * 0.88);
     const strokeIn = (0.2 * px) / dpi;
     const perLetter = Math.min(
       ...lines.map((l) => measure(l, px).width / dpi / Math.max(1, l.replace(/\s/g, '').length))
     );
-    if (!warnings.length && (strokeIn < 0.25 || perLetter < 1)) {
+    // "About" 1/4 inch strokes and 1 inch letters: allow a little under.
+    if (strokeIn < 0.24 || perLetter < 0.9) {
       warnings.push(
-        'At this size the letters would print too thin to show up in 3D. Shorten the text, use two lines, or pick a bigger sheet.'
+        lines.length > 1
+          ? 'At this size that many letters would print too thin to show up in 3D. Use fewer lines or shorter words, or pick a bigger sheet.'
+          : 'At this size the letters would print too thin to show up in 3D. Shorten the word, split it over two lines, or pick a bigger sheet.'
       );
     }
   }
@@ -630,10 +637,11 @@ export function answerText(gift) {
  */
 export function giftDepth(gift, w, h, dpi) {
   const out = new Float32Array(w * h);
-  // Keep a plain band at least one repeat wide on the left and right, and a
-  // little at the top and bottom, so there is flat paper to lock on to.
-  const padX = Math.round(Math.min(dpi * 0.9, w * 0.14));
-  const padY = Math.round(Math.min(dpi * 0.6, h * 0.08));
+  // Keep a band of flat paper around the picture. On the left and right it
+  // must be at least half a repeat, so both eyes' points for the outermost
+  // letters still land inside the field; a little more gives room to lock on.
+  const padX = Math.round(Math.min(dpi * 0.6, w * 0.1));
+  const padY = Math.round(Math.min(dpi * 0.4, h * 0.06));
   const boxes = layoutBoxes(gift.mode, w - 2 * padX, h - 2 * padY);
   for (const b of boxes) {
     const bw = Math.round(b.w), bh = Math.round(b.h);
@@ -652,7 +660,7 @@ export function giftDepth(gift, w, h, dpi) {
 
 /** Where the shape and the word go. Shape plus word sit well apart. */
 export function layoutBoxes(mode, w, h) {
-  if (mode === 'text') return [{ part: 'text', x: 0, y: h * 0.1, w, h: h * 0.8 }];
+  if (mode === 'text') return [{ part: 'text', x: 0, y: h * 0.03, w, h: h * 0.94 }];
   if (mode === 'shape') return [{ part: 'shape', x: w * 0.05, y: h * 0.05, w: w * 0.9, h: h * 0.9 }];
   const gap = 0.12;
   if (h >= w) {
@@ -671,8 +679,8 @@ export function layoutBoxes(mode, w, h) {
 
 /** Size, in inches, of the box the text gets, for the text-length check. */
 export function textBoxInches(mode, fieldWIn, fieldHIn) {
-  const pw = fieldWIn - 2 * Math.min(0.9, fieldWIn * 0.14);
-  const ph = fieldHIn - 2 * Math.min(0.6, fieldHIn * 0.08);
+  const pw = fieldWIn - 2 * Math.min(0.6, fieldWIn * 0.1);
+  const ph = fieldHIn - 2 * Math.min(0.4, fieldHIn * 0.06);
   const b = layoutBoxes(mode === 'shape' ? 'text' : mode, pw, ph).find((x) => x.part === 'text');
   return { w: b.w, h: b.h };
 }

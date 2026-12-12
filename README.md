@@ -13,8 +13,8 @@ Everything runs in your browser. Nothing is uploaded, there are no accounts, and
 1. Click **Add a gift**. A step-by-step pop-up walks through five panels; **Back** and **Next** never lose what you've typed.
    1. **Occasion:** Christmas, Birthday or General.
    2. **Wrapping paper:** tap a swatch to see it filling the window, then **Use this paper** (or go back and pick another).
-   3. **Gift:** a hidden word, a shape, or a shape and a word. Type **To** and **From** for the gift tag. The small-print answer for the front is filled in for you; edit it to say more ("a year of zoo visits"). Optional: **mystery mode** and **black-and-white paper**.
-   4. **Size:** a full letter sheet, a cereal-box size, or **Custom** (measure the back of the box). Smaller sheets print centered with light trim marks for cutting. Sheets taller than letter print on legal paper.
+   3. **Size:** a full letter sheet, a cereal-box size, or **Custom** (measure the back of the box). Smaller sheets print centered with light trim marks for cutting. Sheets taller than letter print on legal paper. Size comes before the gift because it decides how much text fits.
+   4. **Gift:** a hidden word, a shape, or a shape and a word. The panel says how many letters and lines fit at the chosen size. Type **To** and **From** for the gift tag. The small-print answer for the front is filled in for you; edit it to say more ("a year of zoo visits"). Optional: **mystery mode** and **black-and-white paper**.
    5. **Preview:** front and back. Try to see it on screen using the two dots above the picture.
 2. Make one sheet per gift. Each appears in the list with a front and back preview, and **Edit**, **Copy**, **Delete**, **Front as PNG** and **PDF of this sheet** buttons.
 3. Click **Download PDF of all sheets** and print it double-sided.
@@ -23,7 +23,7 @@ Everything runs in your browser. Nothing is uploaded, there are no accounts, and
 
 ### What hides well
 
-- Short, chunky words: 5 to 7 letters a line, at most two lines (press Enter for the second line), about a dozen letters in all. The app warns you when text is too long or would print too thin.
+- Short, chunky words: about 5 to 7 letters a line. Press Enter for a new line. A big sheet fits up to four lines of short words; a small one fits fewer. Every letter has to print about an inch wide with strokes about a quarter inch thick, and the app warns you when text is too long or would print too thin at the chosen size.
 - Bold shapes. Stereograms show shape, not detail.
 - One gift per sheet. Several words at once fuse poorly and spoil the surprise.
 
