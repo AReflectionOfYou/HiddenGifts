@@ -56,6 +56,9 @@ async function steps(page, results) {
   await page.getByRole('button', { name: /Christmas/ }).click();
   await page.locator('.paper-thumb').first().click();
   await page.getByRole('button', { name: 'Use this paper' }).click();
+  // Size comes before Gift; keep the full letter sheet.
+  await page.getByRole('button', { name: /Next/ }).click();
+  check('size before gift; room shown', /room for/i.test(await page.locator('[data-room]').innerText()), await page.locator('[data-room]').innerText().catch(() => ''));
   await page.locator('textarea.word').fill('MERRY CHRISTMAS EVERYONE');
   const warn = page.locator('[data-warn]');
   check('11 long-text warning', (await warn.isVisible()) && /shorter|two lines/i.test(await warn.innerText()), await warn.innerText().catch(() => ''));

@@ -271,8 +271,8 @@ async function buildPdf(list) {
 const STEPS = [
   { id: 'occasion', name: 'Occasion' },
   { id: 'paper', name: 'Wrapping paper' },
-  { id: 'gift', name: 'Gift' },
   { id: 'size', name: 'Size' },
+  { id: 'gift', name: 'Gift' },
   { id: 'preview', name: 'Preview' },
 ];
 let draft = null;
@@ -284,7 +284,7 @@ function openWizard(existing) {
   lastFocus = document.activeElement;
   editingId = existing ? existing.id : null;
   draft = existing ? structuredClone(existing) : newSheet();
-  step = existing ? 2 : 0;
+  step = existing ? STEPS.findIndex((x) => x.id === 'gift') : 0;
   $('#wizTitle').textContent = existing ? 'Edit gift' : 'Add a gift';
   $('#wizard').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -420,7 +420,7 @@ $('#paperViewUse').addEventListener('click', () => {
   go(2);
 });
 
-// Step 3: gift
+// Step 4: gift
 const shapeThumbCache = new Map();
 function shapeThumb(id, number) {
   const key = id === 'number' ? `number|${number}` : id;
@@ -440,6 +440,7 @@ function shapeThumb(id, number) {
 function panelGift(panel) {
   const g = draft.gift;
   panel.innerHTML = `
+    <p class="ok" data-room></p>
     <h3>What's hidden in the paper?</h3>
     <div class="radios" role="radiogroup" aria-label="What to hide">
       <label><input type="radio" name="mode" value="text"> A word</label>
@@ -483,7 +484,10 @@ function panelGift(panel) {
   const numberInput = $('input', numberField);
   numberInput.value = g.number;
 
+  const room = $('[data-room]', panel);
   const refresh = () => {
+    room.textContent = roomText(draft);
+    room.hidden = g.mode === 'shape';
     $('[data-for=text]', panel).hidden = g.mode === 'shape';
     $('[data-for=shape]', panel).hidden = g.mode === 'text';
     numberField.hidden = !(g.mode !== 'text' && g.shape === 'number');
@@ -560,11 +564,31 @@ function panelGift(panel) {
   refresh();
 }
 
-// Step 4: size
+/**
+ * How much text fits on this sheet, in plain words, found by trying ordinary
+ * words against the same check the warnings use. (Wide letters such as M, W
+ * and O take a little more room, so the numbers are "about".)
+ */
+function roomText(sheet) {
+  const probe = (text) => textWarnings({ ...sheet, gift: { ...sheet.gift, text } }).length === 0;
+  const WORD = 'SPLASHER';
+  let letters = 0;
+  while (letters < 7 && probe(WORD.slice(0, letters + 1))) letters++;
+  const short = Math.min(letters, 4);
+  let lines = 0;
+  while (short && lines < 4 && probe(Array(lines + 1).fill('POOL'.slice(0, short)).join('\n'))) lines++;
+  const size = sizeLabel(sheet);
+  if (!letters) return `${size}: this sheet is too small for a hidden word. Pick a shape, or go back and choose a bigger size.`;
+  const per = letters >= 7 ? '7' : `${letters}`;
+  const rows = lines > 1 ? `, and up to ${lines} lines of ${short}-letter words` : '';
+  return `${size}: room for about ${per} letters on a line${rows}.`;
+}
+
+// Step 3: size (chosen before the gift: it decides how much text fits)
 function panelSize(panel) {
   panel.innerHTML = `
     <h3>How big is the sheet?</h3>
-    <p class="note">Cereal boxes vary, so measure the back of the box. The pattern stays about one inch wide at every size; only the picture area grows or shrinks.</p>
+    <p class="note">Pick the size first: it decides how big the hidden word can be. Cereal boxes vary, so measure the back of the box. The pattern stays about one inch wide at every size; only the picture area grows or shrinks.</p>
     <div class="size-list" role="radiogroup" aria-label="Sheet size"></div>
     <div class="custom-dims" data-custom hidden>
       <label>Width <input type="number" name="w" min="4" max="14" step="0.25" inputmode="decimal"> in</label>
