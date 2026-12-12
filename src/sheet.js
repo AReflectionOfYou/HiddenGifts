@@ -137,7 +137,7 @@ export async function renderFront(sheet, dpi) {
       ctx.fillStyle = '#6b6b6b';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'alphabetic';
-      const lines = wrapText(ctx, msg, u(L.field.w * 0.55)).slice(0, 3);
+      const lines = wrapText(ctx, msg, u(L.field.w * 0.6)).slice(0, 2);
       const baseY = u(h) - u(L.bottom) * 0.38;
       lines.forEach((l, i) => ctx.fillText(l, u(w - L.m), baseY - (lines.length - 1 - i) * fs * 1.25));
       ctx.restore();

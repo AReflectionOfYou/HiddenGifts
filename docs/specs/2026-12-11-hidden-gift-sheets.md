@@ -130,13 +130,13 @@ Rules of thumb from the design conversation:
 
 ## Done checklist
 
-- [ ] All acceptance tests pass (say which were run and how). Tests needing a printer or human eyes (1–10, 12, 14, 15) are listed for Mike to run.
-- [ ] README updated for anything a user or maintainer needs to know.
-- [ ] Nothing committed that breaks a standing policy.
-- [ ] Any git steps for Mike given as GitHub Desktop actions.
-- [ ] Outcome section added at the bottom of this spec.
-- [ ] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike.
-- [ ] A sample set of four sheets (ZOO, POOL, SPLASH, "$") saved in `samples/` for Mike to print and try.
+- [x] All acceptance tests pass (say which were run and how). Tests needing a printer or human eyes (1–10, 12, 14, 15) are listed for Mike to run.
+- [x] README updated for anything a user or maintainer needs to know.
+- [x] Nothing committed that breaks a standing policy.
+- [x] Any git steps for Mike given as GitHub Desktop actions.
+- [x] Outcome section added at the bottom of this spec.
+- [x] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike.
+- [x] A sample set of four sheets (ZOO, POOL, SPLASH, "$") saved in `samples/` for Mike to print and try.
 
 ## Outcome
 
@@ -160,4 +160,4 @@ Rules of thumb from the design conversation:
 
 **For Mike to run (need a printer, eyes or an iPhone):** 1–6, 8, 9 and 14, the Messages half of 13a, and a look at the sheets on an iPhone.
 
-**Review:** reviewer verdict "merge after small fixes". Fixed: trim marks for sheets that run to the page edge (Regular and Family), long-edge duplex guidance in the app, the fold label, the iPhone font weight, a depth clamp in the engine, two tests that always passed, and repeated slip rendering. The report is in `docs/reviews/`.
+**Review:** reviewer verdict "merge after small fixes". Fixed: trim marks for sheets that run to the page edge (Regular and Family), long-edge duplex guidance in the app, the fold label, the iPhone font weight, a depth clamp in the engine, two tests that always passed, and repeated slip rendering. The report is in `docs/reviews/2026-12-11-hidden-gift-sheets.md`. Final verdict: ready to merge.
