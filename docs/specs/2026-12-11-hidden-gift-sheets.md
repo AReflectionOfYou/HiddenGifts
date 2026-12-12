@@ -130,10 +130,34 @@ Rules of thumb from the design conversation:
 
 ## Done checklist
 
-- [ ] All acceptance tests pass (say which were run and how). Tests needing a printer or human eyes (1–10, 12, 14, 15) are listed for Mike to run.
-- [ ] README updated for anything a user or maintainer needs to know.
-- [ ] Nothing committed that breaks a standing policy.
-- [ ] Any git steps for Mike given as GitHub Desktop actions.
-- [ ] Outcome section added at the bottom of this spec.
-- [ ] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike.
-- [ ] A sample set of four sheets (ZOO, POOL, SPLASH, "$") saved in `samples/` for Mike to print and try.
+- [x] All acceptance tests pass (say which were run and how). Tests needing a printer or human eyes (1–10, 12, 14, 15) are listed for Mike to run.
+- [x] README updated for anything a user or maintainer needs to know.
+- [x] Nothing committed that breaks a standing policy.
+- [x] Any git steps for Mike given as GitHub Desktop actions.
+- [x] Outcome section added at the bottom of this spec.
+- [x] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike.
+- [x] A sample set of four sheets (ZOO, POOL, SPLASH, "$") saved in `samples/` for Mike to print and try.
+
+## Outcome
+
+*Added 2026-12-11 by Claude Code, on branch `hidden-gift-sheets`.*
+
+**Built:** all 15 deliverables, in the new local repo `HiddenGifts` (not yet published to GitHub). Static app with no build step, libraries or CDNs: `index.html`, `styles.css`, and `src/` (`stereogram.js`, `depth.js`, `textures.js`, `sheet.js`, `pdf.js`, `app.js`). There are 22 papers (13 Christmas, 5 Birthday, 4 General), 8 flat silhouettes, 13 sculpted shapes, a big number and THANK YOU. Samples are in `samples/`.
+
+**Judgment calls:**
+- **Ribbon and bow:** drawn in the margin as a ribbon frame around the 3D field, with the bow on the top band and the gift tag hanging from it in the top margin. None of it touches the depth map, so it can't hurt fusion. The "ask Mike" condition (the ribbon hurting fusion) therefore didn't arise.
+- **The back's answer flap:** the bottom 40% of the back sits below a dashed fold line and is printed upside down, so it reads the right way up when folded over the front. This only works with double-sided printing that flips on the long edge, which the app and the README say. If you'd rather have it upright, it's one rotation in `renderBack` in `src/sheet.js`.
+- **Share as link:** built, because deliverable 11 and test 13a ask for it. The "Out of scope: sharing links" line was read as server-hosted links. The link packs the settings into the URL itself; no server is involved.
+- **Papers with long straight edges:** diagonal candy-cane stripes, a crisp plaid and a triangle mosaic let the hidden word show through at a glance, as a sheared band. So the candy-cane paper is candy canes rather than stripes, the plaid's upright bands have soft edges, the stripes are made of short dashes, and "geometric" is scattered shapes. A band of disturbed pattern where the word sits is still visible on close inspection; that's inherent to texture stereograms.
+- **Fonts:** "Arial Black" isn't on iPhones. Rather than bundle a font, the app measures how thick the device's heavy font is and outlines thinner fonts up to the same stroke weight. A set reprinted on a different device keeps the same paper pattern (seeded), but the letter shapes can differ slightly with the fonts.
+- **Santa:** a profile view (nose to the left, big beard, floppy hat with a pompom). It reads clearly as a shaded relief, but whether it fuses well on paper needs Mike's eyes (test 9). If it doesn't, the spec says to show Mike profile and three-quarter versions side by side.
+
+**Tests run:**
+- `node tests/engine.test.mjs`: 5 of 5 pass. They check separation geometry, flat repeat, the raised-block repeat, that every visible constraint holds, and that the texture is continuous.
+- `tests/browser-acceptance.mjs` in headless Chromium: 16 of 16 checks pass, covering acceptance tests 7, 10, 11, 12, 13, the link half of 13a, 15 and 17.
+- Test 1's flow (pop-up, full-window paper, Back and Next keep entries, PDF download) was scripted and passes. PDFs were checked with `pdfinfo` and `pdfimages`: US Letter pages, 300 ppi images, fronts and backs alternating, answer slips at the end.
+- A phone-width (390 px) walkthrough shows no sideways overflow.
+
+**For Mike to run (need a printer, eyes or an iPhone):** 1–6, 8, 9 and 14, the Messages half of 13a, and a look at the sheets on an iPhone.
+
+**Review:** reviewer verdict "merge after small fixes". Fixed: trim marks for sheets that run to the page edge (Regular and Family), long-edge duplex guidance in the app, the fold label, the iPhone font weight, a depth clamp in the engine, two tests that always passed, and repeated slip rendering. The report is in `docs/reviews/2026-12-11-hidden-gift-sheets.md`. Final verdict: ready to merge.

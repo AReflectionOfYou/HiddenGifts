@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Paper gallery</title>
+<style>body{margin:0;font:12px sans-serif;display:flex;flex-wrap:wrap;gap:6px;padding:6px}figure{margin:0}canvas{display:block;width:250px}</style></head>
+<body>
+<script type="module">
+// Developer check: every paper with the same hidden word, to judge how well
+// each paper hides the word at a glance. gallery.html?text=ZOO&dpi=60
+import { renderStereogram } from '../src/stereogram.js';
+import { giftDepth, makeCanvas } from '../src/depth.js';
+import { PAPERS, makeTile } from '../src/textures.js';
+const q = new URLSearchParams(location.search);
+const dpi = +(q.get('dpi') || 60);
+const only = q.get('papers');
+const W = Math.round(5 * dpi), H = Math.round(4 * dpi);
+const depth = giftDepth({ mode: q.get('mode') || 'text', text: q.get('text') || 'ZOO', shape: q.get('shape') || 'santa' }, W, H, dpi);
+for (const p of PAPERS) {
+  if (only && !only.split(',').includes(p.id)) continue;
+  const tile = makeTile(p.id, dpi, 7, q.has('bw'));
+  const img = renderStereogram({ depth, width: W, height: H, tile: tile.getContext('2d').getImageData(0, 0, dpi, dpi), repeatPx: dpi, depthPx: Math.round(dpi / 10) });
+  const c = makeCanvas(W, H);
+  c.getContext('2d').putImageData(img, 0, 0);
+  const f = document.createElement('figure');
+  f.append(c, p.id);
+  document.body.append(f);
+}
+document.title = 'done';
+</script></body></html>

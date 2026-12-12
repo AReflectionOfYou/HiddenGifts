@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hidden Gift Sheets</title>
+  <meta name="description" content="Make printable wrapping-paper sheets with a hidden 3D picture of the gift.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='26' width='48' height='32' rx='3' fill='%23c8102e'/%3E%3Crect x='4' y='18' width='56' height='12' rx='3' fill='%23e0313f'/%3E%3Crect x='28' y='18' width='8' height='40' fill='%23f2c14e'/%3E%3Cpath d='M32 18C22 2 10 8 16 16C20 20 28 19 32 18ZM32 18C42 2 54 8 48 16C44 20 36 19 32 18Z' fill='%23f2c14e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Hidden Gift Sheets</h1>
+    <p class="tagline">Wrapping paper with a secret: relax your eyes and the gift pops out in 3D.</p>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Your gift sheets">
+      <div class="row">
+        <button id="addGift" class="primary big">＋ Add a gift</button>
+        <div class="views" role="tablist" aria-label="View">
+          <button id="viewList" role="tab" aria-selected="true">Sheets</button>
+          <button id="viewBatch" role="tab" aria-selected="false">Batch mode</button>
+        </div>
+      </div>
+      <div class="row">
+        <button id="downloadPdf">Download PDF of all sheets</button>
+        <button id="saveFile">Save to file</button>
+        <button id="openFile">Open file</button>
+        <input id="fileInput" type="file" accept=".json,.giftset.json,application/json" hidden>
+        <button id="shareBtn">Share…</button>
+      </div>
+      <p class="note">The set file and share link spell out every gift in plain words, so send them to a helper, not to the person getting the gift.</p>
+    </section>
+
+    <aside class="tips" aria-label="Printing tips">
+      <strong>Printing:</strong> use plain white paper (heavier white card stock or matte photo paper is optional; it looks nicer and holds up better taped to a box).
+      Always print at <strong>100% ("Actual size")</strong>, never "Fit to page", so the pattern repeats every inch. Print double-sided, <strong>flipping on the long edge</strong>, so the answer on the back lines up. If a set mixes legal-size and letter-size sheets, print the two kinds separately.
+    </aside>
+
+    <section id="listView" aria-live="polite">
+      <div id="empty" class="empty">
+        <p>No sheets yet. Click <strong>Add a gift</strong> to make the first one: one gift per sheet.</p>
+      </div>
+      <div id="sheetList" class="sheet-list"></div>
+    </section>
+
+    <section id="batchView" hidden>
+      <p class="note">Set up several sheets at once, one row per family or gift. Leave the word blank to hide just a shape, or pick “None” to hide just a word. Changes are saved as you type.</p>
+      <div class="table-wrap">
+        <table class="batch">
+          <thead><tr><th>To</th><th>From</th><th>Hidden word</th><th>Shape</th><th>Wrapping paper</th><th>Size</th><th>Mystery</th><th></th></tr></thead>
+          <tbody id="batchBody"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <button id="batchAdd">＋ Add a row</button>
+        <button id="batchPreview">Preview all</button>
+        <button id="batchPdf" class="primary">Print all (download PDF)</button>
+      </div>
+    </section>
+
+    <section class="howto" aria-labelledby="howtoH">
+      <h2 id="howtoH">How to see the hidden picture</h2>
+      <ol>
+        <li>Hold the sheet (or your screen) close to your nose, so it's blurry.</li>
+        <li>Relax your eyes and look "through" it, as if at something far behind.</li>
+        <li>Slowly move it away without refocusing. When the paper looks deep, hold still and the gift floats up.</li>
+      </ol>
+      <p>On the preview, two dots sit above the picture one pattern-repeat apart. When your eyes are set right, the two dots look like <strong>three</strong>. Some adults simply can't see these, so every sheet also has the answer in small print and on the back.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    © 2026 Michael A. Heroux. Code under <a href="https://opensource.org/license/mit">MIT</a>, content under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    · Everything happens in your browser; nothing is uploaded.
+  </footer>
+
+  <!-- The step-by-step "Add a gift" pop-up -->
+  <div id="wizard" class="modal" role="dialog" aria-modal="true" aria-labelledby="wizTitle" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="wizTitle">Add a gift</h2>
+        <button class="icon" id="wizClose" aria-label="Close">✕</button>
+      </div>
+      <ol class="steps" id="wizSteps"></ol>
+      <div class="modal-body" id="wizBody"></div>
+      <div class="modal-foot">
+        <button id="wizBack">‹ Back</button>
+        <span class="spacer"></span>
+        <button id="wizNext" class="primary">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-window view of one wrapping paper -->
+  <div id="paperView" class="paper-view" role="dialog" aria-modal="true" aria-label="Wrapping paper at full size" hidden>
+    <div class="paper-bar">
+      <span id="paperViewName"></span>
+      <span class="spacer"></span>
+      <button id="paperViewBack">‹ Back to papers</button>
+      <button id="paperViewUse" class="primary">Use this paper</button>
+    </div>
+  </div>
+
+  <!-- Share -->
+  <div id="shareBox" class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+    <div class="modal-box small">
+      <div class="modal-head">
+        <h2 id="shareTitle">Share</h2>
+        <button class="icon" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="note">The set file and the link spell out every gift in plain words, so they're for a helper, not for the person getting the gift. A PDF in mystery mode doesn't give the gift away on the front, but its back still does.</p>
+        <div class="share-options">
+          <button id="shareSet">Send the set file</button>
+          <button id="sharePdf">Send a ready-to-print PDF</button>
+          <button id="shareLink">Share as a link</button>
+        </div>
+        <div id="shareStatus" class="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="busy" class="busy" hidden><div class="busy-box"><div class="spinner"></div><p id="busyText">Working…</p></div></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
