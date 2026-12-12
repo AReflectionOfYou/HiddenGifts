@@ -120,7 +120,7 @@ async function steps(page, results) {
   check('13 empty after clearing browser data', (await app()) === 0);
   await page.locator('#fileInput').setInputFiles(setPath);
   for (let i = 0; i < 50 && (await app()) !== 4; i++) await page.waitForTimeout(100);
-  check('13 reopened set has four sheets', true);
+  check('13 reopened set has four sheets', (await app()) === 4);
   check('13 identical pattern after reopening', (await fingerprint()) === before);
   await page.reload();
   await ready();
@@ -163,7 +163,8 @@ async function steps(page, results) {
     page.getByRole('button', { name: 'Download PDF of all sheets' }).click(),
   ]);
   await offPdf.saveAs(`${OUT}/offline.pdf`);
-  check('17 PDF made offline', true);
+  const { size } = await import('node:fs').then((fs) => fs.promises.stat(`${OUT}/offline.pdf`));
+  check('17 PDF made offline', size > 100000, `size=${size}`);
   await page.context().setOffline(false);
   return results;
 }

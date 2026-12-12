@@ -157,6 +157,29 @@ function measure(line, px) {
   };
 }
 
+// Fonts differ between devices: "Arial Black" is on Macs and Windows but
+// not on iPhones, where a lighter bold stands in. So measure how thick this
+// device's font really is, and thicken it to a fixed weight (strokes 0.2 of
+// the font size) with an outline. That keeps the hidden word chunky enough
+// to show up in 3D wherever the sheet is made.
+const TARGET_STEM = 0.2;
+let stemCache = null;
+function stemFraction() {
+  if (stemCache !== null) return stemCache;
+  const S = 200;
+  const c = makeCanvas(S, S);
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.font = font(S * 0.8);
+  ctx.textBaseline = 'middle';
+  ctx.fillText('I', S * 0.3, S / 2);
+  const d = ctx.getImageData(0, S / 2, S, 1).data;
+  let n = 0;
+  for (let i = 3; i < d.length; i += 4) n += d[i] / 255;
+  stemCache = n > 2 ? n / (S * 0.8) : TARGET_STEM;
+  return stemCache;
+}
+const padFor = (px) => Math.max(0, (TARGET_STEM - stemFraction()) * px);
+
 /** Largest font size (px) that fits the lines into a w x h box. */
 function fitFont(lines, w, h) {
   const ref = 100;
@@ -222,7 +245,10 @@ export function textDepth(text, w, h, dpi, opts = {}) {
     let y = (h - total) / 2;
     lines.forEach((l, i) => {
       const m = metrics[i];
-      ctx.fillText(l, w / 2, y + m.ascent + (capH - m.ascent - m.descent) / 2);
+      const by = y + m.ascent + (capH - m.ascent - m.descent) / 2;
+      ctx.fillText(l, w / 2, by);
+      const pad = padFor(px);
+      if (pad > 0.5) { ctx.lineWidth = pad; ctx.strokeText(l, w / 2, by); }
       y += capH + gap;
     });
   });

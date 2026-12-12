@@ -63,7 +63,7 @@ export function renderStereogram(o) {
     const row = y * width;
     for (let x = 0; x < width; x++) same[x] = x;
     for (let x = 0; x < width; x++) {
-      const z = depth[row + x];
+      const z = Math.min(1, Math.max(0, depth[row + x]));
       const s = sepTable[(z * LEVELS) | 0];
       let left = x - ((s + (s & y & 1)) >> 1);
       let right = left + s;

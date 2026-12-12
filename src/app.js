@@ -251,7 +251,8 @@ async function buildPdf(list) {
   const slips = list.filter((s) => s.mystery.on && s.mystery.where === 'slip');
   if (slips.length) {
     const n = Math.ceil(slips.length / 8);
-    for (let i = 0; i < n; i++) pages.push(async () => renderSlips(slips, PRINT_DPI)[i]);
+    let slipPages = null;
+    for (let i = 0; i < n; i++) pages.push(async () => (slipPages ||= renderSlips(slips, PRINT_DPI))[i]);
   }
   try {
     busy(`Making page 1 of ${pages.length}…`);
@@ -639,7 +640,7 @@ function panelPreview(panel) {
           </ol>
         </div>
         <div class="side-note">
-          <strong>Printing:</strong> plain white paper is fine; heavier white card stock or matte photo paper is optional and looks nicer and holds up better taped to a box. Always print at <strong>100% ("Actual size")</strong>, never "Fit to page".
+          <strong>Printing:</strong> plain white paper is fine; heavier white card stock or matte photo paper is optional and looks nicer and holds up better taped to a box. Always print at <strong>100% ("Actual size")</strong>, never "Fit to page". Print double-sided, <strong>flipping on the long edge</strong>, so the answer flap on the back folds up over the front the right way up.
         </div>
         <div class="back-prev"><p class="note">Back of the sheet:</p></div>
       </div>

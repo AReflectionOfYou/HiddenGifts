@@ -44,7 +44,7 @@ export function layout(w, h) {
   const k = Math.max(0.6, Math.min(1.15, Math.min(w / 8.5, h / 11)));
   const m = Math.min(0.75, w * 0.11);
   const top = 1.75 * k;
-  const bottom = Math.min(0.75, h * 0.08);
+  const bottom = 0.75;
   const field = { x: m, y: top, w: w - 2 * m, h: h - top - bottom };
   const gap = 0.1;
   const band = 0.2 * k;
@@ -410,7 +410,7 @@ export async function renderBack(sheet, dpi) {
   ctx.fillStyle = '#888';
   ctx.font = `italic ${u(0.085)}px ${SANS}`;
   ctx.textAlign = 'center';
-  ctx.fillText('✂ fold up along the dashed line to peek at the answer', u(w / 2), u(foldY - 0.03 - 0.0), u(textW));
+  ctx.fillText('✂ fold this strip up over the front to peek at the answer', u(w / 2), u(foldY - 0.03 - 0.0), u(textW));
   return c;
 }
 
@@ -485,26 +485,40 @@ export function composePage(sheetCanvas, sheet, dpi) {
   ctx.fillRect(0, 0, c.width, c.height);
   const ox = (page.w - w) / 2, oy = (page.h - h) / 2;
   ctx.drawImage(sheetCanvas, Math.round(u(ox)), Math.round(u(oy)));
-  drawTrimMarks(ctx, u, ox, oy, w, h);
+  drawTrimMarks(ctx, u, ox, oy, w, h, page);
   return { canvas: c, page };
 }
 
-function drawTrimMarks(ctx, u, ox, oy, w, h) {
-  const off = 0.06, len = 0.3;
+function drawTrimMarks(ctx, u, ox, oy, w, h, page) {
+  // Marks sit outside the sheet where there's printable room. Where the
+  // sheet runs to (or nearly to) the page edge, printers can't print there,
+  // so the mark goes just inside the sheet's white border instead, along
+  // the cut line.
+  const off = 0.06, len = 0.3, room = 0.35, edge = 0.28;
   ctx.strokeStyle = '#9a9a9a';
   ctx.lineWidth = Math.max(1, u(0.006));
   ctx.beginPath();
-  for (const x of [ox, ox + w]) for (const y of [oy, oy + h]) {
-    const sx = x === ox ? -1 : 1, sy = y === oy ? -1 : 1;
-    // Horizontal mark beside the corner, if there is room at the side.
-    if (ox > off + 0.05) {
-      ctx.moveTo(u(x + sx * off), u(y));
-      ctx.lineTo(u(x + sx * Math.min(off + len, ox)), u(y));
+  const seg = (x0, y0, x1, y1) => { ctx.moveTo(u(x0), u(y0)); ctx.lineTo(u(x1), u(y1)); };
+  // Left and right cut lines (only if the sheet is narrower than the page).
+  if (ox > 0.01) for (const x of [ox, ox + w]) {
+    if (oy >= room) {
+      seg(x, oy - off, x, oy - Math.min(off + len, oy));
+      seg(x, oy + h + off, x, oy + h + Math.min(off + len, oy));
+    } else {
+      const top = Math.max(oy, edge), bot = Math.min(oy + h, page.h - edge);
+      seg(x, top, x, top + len);
+      seg(x, bot, x, bot - len);
     }
-    // Vertical mark above or below the corner, if there is room.
-    if (oy > off + 0.05) {
-      ctx.moveTo(u(x), u(y + sy * off));
-      ctx.lineTo(u(x), u(y + sy * Math.min(off + len, oy)));
+  }
+  // Top and bottom cut lines (only if the sheet is shorter than the page).
+  if (oy > 0.01) for (const y of [oy, oy + h]) {
+    if (ox >= room) {
+      seg(ox - off, y, ox - Math.min(off + len, ox), y);
+      seg(ox + w + off, y, ox + w + Math.min(off + len, ox), y);
+    } else {
+      const left = Math.max(ox, edge), right = Math.min(ox + w, page.w - edge);
+      seg(left, y, left + len, y);
+      seg(right, y, right - len, y);
     }
   }
   ctx.stroke();
