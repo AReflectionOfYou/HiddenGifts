@@ -447,8 +447,8 @@ function panelGift(panel) {
       <label><input type="radio" name="mode" value="both"> A shape and a word</label>
     </div>
     <label class="field" data-for="text"><span>Hidden word</span>
-      <textarea class="word" rows="2" maxlength="40" placeholder="ZOO" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
-      <small class="note">Short, chunky words work best (ZOO, POOL, SPLASH). Press Enter for a second line.</small>
+      <textarea class="word" rows="3" maxlength="60" placeholder="ZOO" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+      <small class="note">Short, chunky words work best (ZOO, POOL, SPLASH). Press Enter for a new line: up to four lines, if the sheet is big enough.</small>
     </label>
     <div class="warn" data-warn hidden></div>
     <div data-for="shape">
@@ -500,7 +500,7 @@ function panelGift(panel) {
   modeInputs.forEach((r) => r.addEventListener('change', () => { g.mode = r.value; refresh(); }));
   word.addEventListener('input', () => {
     const lines = word.value.split('\n');
-    if (lines.length > 3) word.value = lines.slice(0, 3).join('\n');
+    if (lines.length > 5) word.value = lines.slice(0, 5).join('\n');
     g.text = word.value;
     refresh();
   });

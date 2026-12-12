@@ -23,7 +23,7 @@ Everything runs in your browser. Nothing is uploaded, there are no accounts, and
 
 ### What hides well
 
-- Short, chunky words: 5 to 7 letters a line, at most two lines (press Enter for the second line), about a dozen letters in all. The app warns you when text is too long or would print too thin.
+- Short, chunky words: about 5 to 7 letters a line. Press Enter for a new line. A big sheet fits up to four lines of short words; a small one fits fewer. Every letter has to print about an inch wide with strokes about a quarter inch thick, and the app warns you when text is too long or would print too thin at the chosen size.
 - Bold shapes. Stereograms show shape, not detail.
 - One gift per sheet. Several words at once fuse poorly and spoil the surprise.
 
